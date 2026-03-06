@@ -1,7 +1,21 @@
 import { LeadForm } from "@/components/LeadForm";
 import { motion } from "framer-motion";
-import { CheckCircle2, Clock, Palette, PhoneCall, ShieldCheck, Sparkles, Hammer } from "lucide-react";
+import { CheckCircle2, PhoneCall, ChevronRight, PlayCircle, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import headerImg from "@assets/image_1772814508475.png";
+import beforeAfterImg from "@assets/image_1772814518683.png";
+import solutionImg from "@assets/image_1772814526617.png";
+import comparisonImg from "@assets/image_1772814541449.png";
+import techImg from "@assets/image_1772814549232.png";
+import videoPlaceholder from "@assets/image_1772814561507.png";
+import gallery1 from "@assets/image_1772814570649.png";
+import gallery2 from "@assets/image_1772814579978.png";
+import colorsImg from "@assets/image_1772814588320.png";
+import processImg from "@assets/image_1772814599643.png";
+import reviewsImg from "@assets/image_1772814608052.png";
+import pricingImg from "@assets/image_1772814616782.png";
+import faqImg from "@assets/image_1772814624529.png";
+import footerLogo from "@assets/image_1772814632080.png";
 
 export default function Home() {
   const scrollToForm = () => {
@@ -10,340 +24,236 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background font-sans selection:bg-primary selection:text-white overflow-x-hidden">
-      {/* Header / Nav */}
-      <header className="absolute top-0 left-0 right-0 z-50 py-4 md:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex items-center justify-between">
+      {/* Top Banner */}
+      <div className="bg-[#009933] text-white py-2 px-4 flex justify-between items-center text-sm md:text-base font-bold">
         <div className="flex items-center gap-2">
-          <div className="bg-primary text-white p-2 rounded-lg">
-            <Palette className="h-6 w-6" />
-          </div>
-          <span className="text-white font-display font-bold text-2xl tracking-tight">
-            WrapMyKitchen<span className="text-primary">.</span>
-          </span>
+          <PhoneCall className="h-4 w-4" />
+          <span>954.799.6844</span>
         </div>
-        <div className="hidden md:flex items-center gap-6">
-          <div className="flex items-center gap-2 text-white font-semibold">
-            <PhoneCall className="h-5 w-5 text-primary" />
-            <span>(800) 123-4567</span>
-          </div>
-          <Button 
-            onClick={scrollToForm}
-            className="font-bold bg-white text-secondary hover:bg-gray-100 hover-elevate active-elevate-2 shadow-lg"
-          >
-            Get a Quote
-          </Button>
+        <div className="absolute left-1/2 -translate-x-1/2 hidden md:block">
+           <div className="w-24 h-24 bg-black rounded-full flex items-center justify-center p-2 z-50 border-4 border-[#009933]">
+              <span className="text-white font-black text-xl leading-none text-center">wrap<br/><span className="text-[#009933] text-sm">kitchen</span></span>
+           </div>
         </div>
-      </header>
+        <Button size="sm" variant="outline" onClick={scrollToForm} className="bg-black text-white border-none rounded-full px-6 hover:bg-gray-900">
+          Get a quote
+        </Button>
+      </div>
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 pb-16">
-        {/* Background Image requested in prompt */}
+      <section className="relative h-[600px] flex items-center justify-center text-center">
         <div 
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-          style={{ 
-            backgroundImage: "url('https://wrapmykitchen.com/wp-content/uploads/2023/03/Depositphotos_378235384_XL-scaled.jpg')"
-          }}
+          className="absolute inset-0 z-0 bg-cover bg-center"
+          style={{ backgroundImage: `url('https://wrapmykitchen.com/wp-content/uploads/2023/03/Depositphotos_378235384_XL-scaled.jpg')` }}
         />
-        <div className="absolute inset-0 z-0 hero-overlay" />
+        <div className="absolute inset-0 bg-black/40 z-0" />
+        
+        <div className="relative z-10 max-w-4xl mx-auto px-4">
+          <h1 className="text-4xl md:text-6xl font-black text-white mb-8 leading-tight">
+            The Renovation Revolution is Here – Wrap Your Kitchen in Style
+          </h1>
+          <Button 
+            size="lg" 
+            onClick={() => document.getElementById('benefits')?.scrollIntoView({ behavior: 'smooth' })}
+            className="bg-[#009933] text-white rounded-full px-10 py-7 text-xl font-bold hover:bg-[#007a28]"
+          >
+            Discover the benefits
+          </Button>
+        </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-            {/* Hero Text */}
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="text-white space-y-6 max-w-2xl"
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
-                <Sparkles className="h-4 w-4 text-primary" />
-                <span className="text-sm font-semibold tracking-wide">The Premier Kitchen Wrapping Service</span>
-              </div>
-              
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-display font-bold leading-tight">
-                Transform Your Kitchen in <span className="text-gradient">Days, Not Weeks.</span>
-              </h1>
-              
-              <p className="text-lg sm:text-xl text-gray-200 leading-relaxed max-w-xl">
-                Get the look of a brand new kitchen without the cost, mess, or hassle of a full renovation. Premium architectural finishes built to last.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <div className="flex items-center gap-3">
-                  <CheckCircle2 className="text-primary h-6 w-6 shrink-0" />
-                  <span className="font-medium text-gray-200">Save up to 70% vs Replacing</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <CheckCircle2 className="text-primary h-6 w-6 shrink-0" />
-                  <span className="font-medium text-gray-200">5-Year Warranty</span>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Lead Form Component */}
-            <motion.div 
-              id="quote-form"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-              className="lg:ml-auto w-full max-w-md"
-            >
-              <LeadForm />
-            </motion.div>
+        {/* Floating Circle Images */}
+        <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 flex gap-4 z-20">
+          <div className="w-64 h-64 rounded-full border-8 border-white overflow-hidden shadow-xl relative group">
+            <img src={beforeAfterImg} alt="Before" className="w-full h-full object-cover" />
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 px-4 py-1 rounded-full text-black font-bold">Before</div>
+          </div>
+          <div className="w-64 h-64 rounded-full border-8 border-white overflow-hidden shadow-xl relative">
+             <div className="absolute inset-0 bg-[#009933]/90 flex flex-col items-center justify-center p-6 text-center text-white z-10">
+               <p className="font-bold text-lg leading-tight">Why choose between painting or replacing your cabinets when you can wrap for less and with less effort?</p>
+             </div>
+          </div>
+          <div className="w-64 h-64 rounded-full border-8 border-white overflow-hidden shadow-xl relative group">
+            <img src={beforeAfterImg} alt="After" className="w-full h-full object-cover" />
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 px-4 py-1 rounded-full text-black font-bold">After</div>
           </div>
         </div>
       </section>
 
-      {/* Trust / Features Section */}
-      <section className="py-20 bg-muted/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-secondary mb-4">
-              Why Choose Wrap My Kitchen?
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              We use premium architectural vinyl that perfectly mimics wood, marble, stone, and solid colors.
+      {/* Comparison Section */}
+      <section id="benefits" className="pt-40 pb-20 bg-[#f6fcf5]">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-white rounded-[40px] overflow-hidden shadow-lg border border-gray-100">
+               <div className="h-64 overflow-hidden">
+                 <img src={solutionImg} alt="Old Method" className="w-full h-full object-cover grayscale" />
+               </div>
+               <div className="p-10 bg-[#009933] text-white min-h-[400px]">
+                 <div className="flex items-center gap-4 mb-6">
+                    <XCircle className="w-10 h-10 text-red-500 fill-white" />
+                    <h3 className="text-2xl font-bold">Painting or replacing your cabinets</h3>
+                 </div>
+                 <ul className="space-y-4 text-lg opacity-90">
+                   <li>High cost of renovations</li>
+                   <li>Lots of time and hassle</li>
+                   <li>Disorder and discomfort</li>
+                   <li>Disruption of everyday life</li>
+                 </ul>
+               </div>
+            </div>
+
+            <div className="bg-white rounded-[40px] overflow-hidden shadow-lg border border-gray-100">
+               <div className="h-64 overflow-hidden">
+                 <img src={solutionImg} alt="The ideal solution" className="w-full h-full object-cover" />
+               </div>
+               <div className="p-10 bg-[#333333] text-white min-h-[400px]">
+                 <div className="flex items-center gap-4 mb-6">
+                    <CheckCircle2 className="w-10 h-10 text-[#009933]" />
+                    <h3 className="text-2xl font-bold">The ideal solution (wrap)</h3>
+                 </div>
+                 <ul className="space-y-4 text-lg opacity-90">
+                   <li>Reduced cost</li>
+                   <li>Quick and clean installation</li>
+                   <li>Ease of application</li>
+                   <li>Aesthetics and durability</li>
+                 </ul>
+               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What is Section */}
+      <section className="py-20 bg-white text-center">
+        <div className="max-w-4xl mx-auto px-4">
+          <h2 className="text-[#009933] text-4xl font-bold mb-4">What is Wrap My Kitchen?</h2>
+          <p className="text-xl text-gray-600 mb-12">In a nutshell, this game-changing solution upgrades ( A to B ) your kitchen cabinets in one day, offering unbeatable value.</p>
+          <img src={comparisonImg} alt="Comparison A to B" className="w-full rounded-2xl shadow-xl" />
+        </div>
+      </section>
+
+      {/* Tech Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+          <div className="md:w-1/2">
+            <p className="text-gray-600 text-lg mb-6 leading-relaxed">
+              When it comes time to renovate your kitchen, you may be wondering: paint or change the cabinets? What if we told you that there is a much cheaper alternative? With Wrap My Kitchen, forget about the overspending and hassle of traditional renovations. Less expensive than replacing and infinitely simpler than painting, our wrap transforms your kitchen in a day.
             </p>
           </div>
+          <div className="md:w-1/2 space-y-4">
+            <h3 className="text-xl font-bold mb-6">Our wrap is easy to install using our SmartWrap technology</h3>
+            <ul className="space-y-4 text-lg font-bold">
+              <li>No sanding required</li>
+              <li>No primer required</li>
+              <li>No dirt, no dust</li>
+              <li>Adhesive</li>
+              <li>The project can be carried out in stages</li>
+            </ul>
+          </div>
+        </div>
+        <div className="max-w-4xl mx-auto px-4 mt-12 text-center">
+           <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+             <img src={videoPlaceholder} alt="Video" className="w-full" />
+             <div className="absolute inset-0 flex items-center justify-center bg-black/20 group cursor-pointer">
+                <PlayCircle className="w-20 h-20 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
+             </div>
+           </div>
+           <p className="mt-8 text-gray-600 text-lg">Unlike paint, Wrap My Kitchen offers a durable, easy-care and scratch-resistant finish. Your kitchen will look like a new kitchen made by a professional.</p>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div 
-              whileHover={{ y: -5 }}
-              className="bg-white p-8 rounded-2xl shadow-sm border border-border hover:shadow-lg transition-all"
-            >
-              <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary">
-                <ShieldCheck className="h-8 w-8" />
-              </div>
-              <h3 className="text-xl font-bold text-secondary mb-3">Extremely Durable</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Our architectural films are heat, water, and scratch resistant. Designed to withstand the rigors of a busy kitchen environment.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              whileHover={{ y: -5 }}
-              className="bg-white p-8 rounded-2xl shadow-sm border border-border hover:shadow-lg transition-all relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-0" />
-              <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary relative z-10">
-                <Clock className="h-8 w-8" />
-              </div>
-              <h3 className="text-xl font-bold text-secondary mb-3 relative z-10">Quick Installation</h3>
-              <p className="text-muted-foreground leading-relaxed relative z-10">
-                Most standard kitchens are completely transformed in just 1-2 days. No demolition, no dust, and minimal disruption to your home.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              whileHover={{ y: -5 }}
-              className="bg-white p-8 rounded-2xl shadow-sm border border-border hover:shadow-lg transition-all"
-            >
-              <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary">
-                <Hammer className="h-8 w-8" />
-              </div>
-              <h3 className="text-xl font-bold text-secondary mb-3">Cost-Effective</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Achieve a high-end luxury look for a fraction of the cost of replacing your cabinets and countertops. Keep your sturdy existing boxes.
-              </p>
-            </motion.div>
+      {/* Examples Section */}
+      <section className="py-20 bg-[#f6fcf5]">
+        <div className="max-w-6xl mx-auto px-4 text-center">
+          <h2 className="text-[#009933] text-3xl font-bold mb-12">Examples of projects that can be carried out with Wrap My Kitchen</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <img src={gallery1} alt="Example 1" className="w-full rounded-xl shadow-md" />
+            <img src={gallery2} alt="Example 2" className="w-full rounded-xl shadow-md" />
           </div>
         </div>
       </section>
 
-      {/* How it Works Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-secondary mb-6">
-                A Simple 3-Step Process to Your Dream Kitchen
-              </h2>
-              <p className="text-lg text-muted-foreground mb-10">
-                We've streamlined our remodeling process to make getting a new kitchen as stress-free as possible.
-              </p>
+      {/* Colors Section */}
+      <section className="py-20 bg-white text-center">
+        <div className="max-w-6xl mx-auto px-4">
+          <h2 className="text-[#009933] text-3xl font-bold mb-12">More than 35 colors available</h2>
+          <img src={colorsImg} alt="Colors" className="w-full max-w-4xl mx-auto" />
+        </div>
+      </section>
 
-              <div className="space-y-8">
-                <div className="flex gap-4">
-                  <div className="shrink-0 w-12 h-12 rounded-full bg-secondary text-white flex items-center justify-center font-display font-bold text-xl">
-                    1
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-bold text-secondary mb-2">Request a Quote</h4>
-                    <p className="text-muted-foreground">Fill out our simple form. We'll review your kitchen details and provide a transparent, competitive estimate.</p>
-                  </div>
-                </div>
-                
-                <div className="flex gap-4">
-                  <div className="shrink-0 w-12 h-12 rounded-full bg-secondary text-white flex items-center justify-center font-display font-bold text-xl">
-                    2
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-bold text-secondary mb-2">Choose Your Design</h4>
-                    <p className="text-muted-foreground">Select from hundreds of premium architectural finishes including authentic wood grains, modern mattes, and stunning stone.</p>
-                  </div>
-                </div>
+      {/* Installation Process */}
+      <section className="py-20 bg-[#f6fcf5] text-center">
+        <div className="max-w-6xl mx-auto px-4">
+          <h2 className="text-[#009933] text-3xl font-bold mb-2">Installation Process</h2>
+          <p className="text-gray-600 mb-12 font-medium">Professional Installer or DIY</p>
+          <img src={processImg} alt="Installation Process" className="w-full" />
+        </div>
+      </section>
 
-                <div className="flex gap-4">
-                  <div className="shrink-0 w-12 h-12 rounded-full bg-primary text-white shadow-lg shadow-primary/30 flex items-center justify-center font-display font-bold text-xl">
-                    3
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-bold text-secondary mb-2">Expert Installation</h4>
-                    <p className="text-muted-foreground">Our certified installers carefully prep and wrap every surface, leaving you with a flawless factory-grade finish in days.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+      {/* Reviews Section */}
+      <section className="py-20 bg-white text-center">
+        <div className="max-w-6xl mx-auto px-4">
+          <h2 className="text-[#009933] text-3xl font-bold mb-12">What our customers are saying</h2>
+          <img src={reviewsImg} alt="Reviews" className="w-full max-w-5xl mx-auto" />
+        </div>
+      </section>
 
-            <div className="relative">
-              {/* Unsplash kitchen interior modern */}
-              <img 
-                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=2070&auto=format&fit=crop" 
-                alt="Modern Kitchen" 
-                className="rounded-2xl shadow-2xl object-cover w-full h-[500px]"
-              />
-              <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl border border-border">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
-                    <CheckCircle2 className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-secondary text-lg">500+ Kitchens</p>
-                    <p className="text-sm text-muted-foreground">Successfully wrapped</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+      {/* Pricing Section */}
+      <section className="py-20 bg-white text-center border-t">
+        <div className="max-w-6xl mx-auto px-4">
+          <h2 className="text-[#009933] text-3xl font-bold mb-2">Approximate price of a project</h2>
+          <p className="text-gray-600 mb-12">Contact us to get a free quote.</p>
+          <img src={pricingImg} alt="Pricing" className="w-full max-w-5xl mx-auto" />
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-[#f6fcf5]">
+        <div className="max-w-4xl mx-auto px-4">
+          <h2 className="text-[#009933] text-4xl font-bold mb-12 text-center">Have questions?</h2>
+          <img src={faqImg} alt="FAQ" className="w-full" />
+        </div>
+      </section>
+
+      {/* Contact Form Section */}
+      <section id="quote-form" className="py-20 bg-white">
+        <div className="max-w-3xl mx-auto px-4">
+          <div className="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+            <LeadForm />
           </div>
         </div>
       </section>
 
-      {/* Gallery / Services Preview */}
-      <section className="py-20 bg-secondary text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
-                Limitless Possibilities.
-              </h2>
-              <p className="text-gray-400 text-lg">
-                See the incredible transformations. From outdated oak to modern matte black, or laminate to luxurious marble.
-              </p>
-            </div>
-            <Button 
-              variant="outline" 
-              onClick={scrollToForm}
-              className="bg-transparent border-white/20 text-white hover:bg-white hover:text-secondary shrink-0"
-            >
-              Start Your Project
-            </Button>
+      {/* Footer */}
+      <footer className="bg-black text-white py-20 px-4">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-12">
+          <div className="space-y-6">
+            <h4 className="text-[#009933] font-bold text-xl">Contact us</h4>
+            <p className="text-lg">954.799.6844</p>
+            <p className="text-lg">infoflorida@wrapmykitchen.com</p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Unsplash beautiful kitchen cabinets */}
-            <div className="group overflow-hidden rounded-xl bg-white/5 border border-white/10 aspect-square relative cursor-pointer">
-              <img 
-                src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2070&auto=format&fit=crop" 
-                alt="White modern cabinets" 
-                className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                <span className="text-white font-bold text-xl">Modern Matte White</span>
-              </div>
-            </div>
-
-            {/* Unsplash dark kitchen */}
-            <div className="group overflow-hidden rounded-xl bg-white/5 border border-white/10 aspect-square relative cursor-pointer">
-              <img 
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" 
-                alt="Dark modern cabinets" 
-                className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                <span className="text-white font-bold text-xl">Charcoal & Wood Grain</span>
-              </div>
-            </div>
-
-            {/* Unsplash kitchen island marble */}
-            <div className="group overflow-hidden rounded-xl bg-white/5 border border-white/10 aspect-square relative cursor-pointer sm:col-span-2 lg:col-span-1">
-              <img 
-                src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?q=80&w=2070&auto=format&fit=crop" 
-                alt="Countertop wrap" 
-                className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                <span className="text-white font-bold text-xl">Carrara Marble Countertops</span>
-              </div>
-            </div>
+          <div className="space-y-6">
+            <h4 className="text-[#009933] font-bold text-xl">Links</h4>
+            <ul className="space-y-3 opacity-80 text-lg">
+              <li>About us</li>
+              <li>Warranty</li>
+              <li>Painting vs Wrapping</li>
+              <li>Products</li>
+              <li>Inspiration</li>
+            </ul>
           </div>
-        </div>
-      </section>
-
-      {/* Footer CTA & Footer */}
-      <footer className="bg-background border-t border-border pt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-primary rounded-3xl p-8 md:p-12 text-center text-white mb-16 shadow-2xl shadow-primary/20 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-black/10 rounded-full blur-2xl" />
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-6 relative z-10">
-              Ready for a Kitchen Makeover?
-            </h2>
-            <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto relative z-10">
-              Stop living with a kitchen you don't love. Get the premium look you deserve at a fraction of the cost. Contact us today for a free estimate.
-            </p>
-            <Button 
-              size="lg" 
-              onClick={scrollToForm}
-              className="bg-white text-primary hover:bg-gray-100 font-bold h-14 px-8 text-lg hover-elevate active-elevate-2 shadow-lg relative z-10"
-            >
-              Get Your Free Quote Now
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-12 border-b border-border/60">
-            <div className="col-span-1 md:col-span-2">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="bg-primary text-white p-2 rounded-lg">
-                  <Palette className="h-5 w-5" />
-                </div>
-                <span className="text-secondary font-display font-bold text-xl tracking-tight">
-                  WrapMyKitchen<span className="text-primary">.</span>
-                </span>
-              </div>
-              <p className="text-muted-foreground max-w-sm">
-                The smart, sustainable, and stunning alternative to kitchen replacement. Premium architectural wrapping services for modern homes.
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="font-bold text-secondary mb-4">Services</h4>
-              <ul className="space-y-3 text-muted-foreground">
-                <li><a href="#" className="hover:text-primary transition-colors">Cabinet Wrapping</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Countertop Overlays</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Appliance Wrapping</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Commercial Projects</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-bold text-secondary mb-4">Contact</h4>
-              <ul className="space-y-3 text-muted-foreground">
-                <li className="flex items-center gap-2">
-                  <PhoneCall className="w-4 h-4 text-primary" />
-                  (800) 123-4567
-                </li>
-                <li>info@wrapmykitchen.com</li>
-                <li>Available Mon-Sat, 8am - 6pm</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="py-6 text-center text-sm text-muted-foreground flex flex-col md:flex-row justify-between items-center gap-4">
-            <p>© {new Date().getFullYear()} Wrap My Kitchen. All rights reserved.</p>
+          <div className="space-y-6">
+            <h4 className="text-[#009933] font-bold text-xl">Follow us</h4>
             <div className="flex gap-4">
-              <a href="#" className="hover:text-secondary">Privacy Policy</a>
-              <a href="#" className="hover:text-secondary">Terms of Service</a>
+               {/* Social Icons would go here */}
+               <div className="w-10 h-10 rounded-full bg-[#009933] flex items-center justify-center">f</div>
+               <div className="w-10 h-10 rounded-full bg-[#009933] flex items-center justify-center">i</div>
+               <div className="w-10 h-10 rounded-full bg-[#009933] flex items-center justify-center">y</div>
+               <div className="w-10 h-10 rounded-full bg-[#009933] flex items-center justify-center">t</div>
             </div>
           </div>
+        </div>
+        <div className="text-center mt-20 pt-8 border-t border-white/10 opacity-60">
+           © 2025 Wrap My Kitchen. All rights reserved.
         </div>
       </footer>
     </div>

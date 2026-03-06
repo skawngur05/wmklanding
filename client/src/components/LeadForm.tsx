@@ -41,29 +41,25 @@ export function LeadForm() {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl border border-border/50 p-6 md:p-8 relative overflow-hidden">
-      {/* Decorative top accent */}
-      <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-primary to-[#ff8c42]" />
-      
+    <div className="bg-white p-2 relative overflow-hidden">
       <div className="mb-6">
-        <h3 className="text-2xl font-bold text-secondary mb-2">Get Your Free Quote</h3>
-        <p className="text-muted-foreground text-sm">
+        <h3 className="text-3xl font-black text-secondary mb-2 uppercase italic text-[#009933]">Get Your Free Quote</h3>
+        <p className="text-muted-foreground font-medium">
           Fill out the form below and we'll get back to you within 24 hours.
         </p>
       </div>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <FormField
             control={form.control}
             name="fullName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-secondary font-semibold">Full Name *</FormLabel>
                 <FormControl>
                   <Input 
-                    placeholder="John Doe" 
-                    className="bg-muted/50 border-muted-foreground/20 focus-visible:ring-primary h-12" 
+                    placeholder="Full Name *" 
+                    className="border-gray-200 focus-visible:ring-[#009933] h-14 text-lg rounded-xl" 
                     {...field} 
                   />
                 </FormControl>
@@ -72,18 +68,17 @@ export function LeadForm() {
             )}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <FormField
               control={form.control}
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-secondary font-semibold">Email *</FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="john@example.com" 
+                      placeholder="Email *" 
                       type="email"
-                      className="bg-muted/50 border-muted-foreground/20 focus-visible:ring-primary h-12" 
+                      className="border-gray-200 focus-visible:ring-[#009933] h-14 text-lg rounded-xl" 
                       {...field} 
                     />
                   </FormControl>
@@ -97,12 +92,11 @@ export function LeadForm() {
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-secondary font-semibold">Phone *</FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="(555) 123-4567" 
+                      placeholder="Phone *" 
                       type="tel"
-                      className="bg-muted/50 border-muted-foreground/20 focus-visible:ring-primary h-12" 
+                      className="border-gray-200 focus-visible:ring-[#009933] h-14 text-lg rounded-xl" 
                       {...field} 
                     />
                   </FormControl>
@@ -117,11 +111,10 @@ export function LeadForm() {
             name="zipCode"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-secondary font-semibold">ZIP Code</FormLabel>
                 <FormControl>
                   <Input 
-                    placeholder="12345" 
-                    className="bg-muted/50 border-muted-foreground/20 focus-visible:ring-primary h-12" 
+                    placeholder="ZIP Code" 
+                    className="border-gray-200 focus-visible:ring-[#009933] h-14 text-lg rounded-xl" 
                     {...field} 
                     value={field.value || ""} 
                   />
@@ -136,11 +129,10 @@ export function LeadForm() {
             name="details"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-secondary font-semibold">Project Details</FormLabel>
                 <FormControl>
                   <Textarea 
                     placeholder="Tell us about your kitchen..." 
-                    className="bg-muted/50 border-muted-foreground/20 focus-visible:ring-primary min-h-[100px] resize-y" 
+                    className="border-gray-200 focus-visible:ring-[#009933] min-h-[120px] text-lg rounded-xl" 
                     {...field} 
                     value={field.value || ""}
                   />
@@ -153,24 +145,18 @@ export function LeadForm() {
           <Button 
             type="submit" 
             size="lg"
-            className="w-full h-14 text-lg font-bold hover-elevate active-elevate-2 bg-gradient-to-r from-primary to-[#e64a00] hover:from-[#e64a00] hover:to-[#cc4200] shadow-lg shadow-primary/25 group mt-4"
+            className="w-full h-16 text-xl font-black uppercase tracking-wider bg-[#009933] hover:bg-[#007a28] text-white rounded-full shadow-xl shadow-[#009933]/20"
             disabled={isPending}
           >
             {isPending ? (
               <>
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                Submitting Request...
+                <Loader2 className="mr-2 h-6 w-6 animate-spin" />
+                Sending...
               </>
             ) : (
-              <>
-                Request My Free Quote
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </>
+              "Send Request"
             )}
           </Button>
-          <p className="text-center text-xs text-muted-foreground mt-4">
-            No obligation, 100% free estimate. Your information is secure.
-          </p>
         </form>
       </Form>
     </div>

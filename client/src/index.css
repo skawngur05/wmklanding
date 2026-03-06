@@ -10,7 +10,7 @@
     --font-display: 'Montserrat', sans-serif;
 
     /* Base Colors - Clean White Background */
-    --background: 0 0% 100%;
+    --background: 120 15% 98%;
     --foreground: 222 47% 11%;
     
     /* Card / Surfaces */
@@ -19,12 +19,12 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
     
-    /* Primary Accent - High Contrast Safety Orange/Red */
-    --primary: 14 100% 57%;
+    /* Primary Accent - Green from the site */
+    --primary: 140 100% 30%;
     --primary-foreground: 0 0% 100%;
     
-    /* Secondary - Deep Charcoal/Navy */
-    --secondary: 222 47% 11%;
+    /* Secondary - Black/Deep Gray */
+    --secondary: 0 0% 20%;
     --secondary-foreground: 0 0% 100%;
     
     /* Muted Elements */

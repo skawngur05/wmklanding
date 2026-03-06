@@ -17,6 +17,8 @@ import pricingImg from "@assets/image_1772814616782.png";
 import faqImg from "@assets/image_1772814624529.png";
 import footerLogo from "@assets/image_1772814632080.png";
 
+import headerNewImg from "@assets/image_1772814941997.png";
+
 export default function Home() {
   const scrollToForm = () => {
     document.getElementById("quote-form")?.scrollIntoView({ behavior: "smooth" });
@@ -24,40 +26,65 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background font-sans selection:bg-primary selection:text-white overflow-x-hidden">
-      {/* Top Banner */}
-      <div className="bg-[#009933] text-white py-2 px-4 flex justify-between items-center text-sm md:text-base font-bold">
+      {/* Top Banner / Navigation */}
+      <header className="bg-black text-white py-4 px-6 flex justify-between items-center z-50 sticky top-0 border-b border-white/10">
         <div className="flex items-center gap-2">
-          <PhoneCall className="h-4 w-4" />
-          <span>954.799.6844</span>
+          <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center p-1 border-2 border-[#009933]">
+            <span className="text-white font-black text-[10px] leading-none text-center italic">wrap<br/><span className="text-[#009933] text-[8px]">kitchen</span></span>
+          </div>
         </div>
-        <div className="absolute left-1/2 -translate-x-1/2 hidden md:block">
-           <div className="w-24 h-24 bg-black rounded-full flex items-center justify-center p-2 z-50 border-4 border-[#009933]">
-              <span className="text-white font-black text-xl leading-none text-center">wrap<br/><span className="text-[#009933] text-sm">kitchen</span></span>
-           </div>
+        
+        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium opacity-90">
+          <a href="#" className="hover:text-[#009933] transition-colors">Commercial projects</a>
+          <div className="flex items-center gap-1 cursor-pointer hover:text-[#009933] transition-colors">
+            About us <ChevronRight className="w-3 h-3 rotate-90" />
+          </div>
+          <div className="flex items-center gap-1 cursor-pointer hover:text-[#009933] transition-colors">
+            Products <ChevronRight className="w-3 h-3 rotate-90" />
+          </div>
+          <a href="#" className="hover:text-[#009933] transition-colors">How to</a>
+          <a href="#" className="hover:text-[#009933] transition-colors">Inspiration</a>
+          <a href="#" className="hover:text-[#009933] transition-colors">Photo gallery</a>
+        </nav>
+
+        <div className="flex items-center gap-4">
+          <Button 
+            onClick={scrollToForm} 
+            className="bg-[#009933] text-white rounded-md px-6 font-bold hover:bg-[#007a28] h-10"
+          >
+            Get a quote
+          </Button>
+          <div className="hidden sm:flex items-center gap-4 opacity-80">
+            <div className="w-5 h-5 border border-white rounded-sm" />
+            <div className="w-5 h-5 border border-white rounded-sm" />
+          </div>
         </div>
-        <Button size="sm" variant="outline" onClick={scrollToForm} className="bg-black text-white border-none rounded-full px-6 hover:bg-gray-900">
-          Get a quote
-        </Button>
-      </div>
+      </header>
 
       {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center text-center">
+      <section className="relative h-[650px] flex items-center justify-center text-center">
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{ backgroundImage: `url('https://wrapmykitchen.com/wp-content/uploads/2023/03/Depositphotos_378235384_XL-scaled.jpg')` }}
+          style={{ backgroundImage: `url('${headerNewImg}')` }}
         />
-        <div className="absolute inset-0 bg-black/40 z-0" />
+        <div className="absolute inset-0 bg-black/30 z-0" />
         
         <div className="relative z-10 max-w-4xl mx-auto px-4">
-          <h1 className="text-4xl md:text-6xl font-black text-white mb-8 leading-tight">
-            The Renovation Revolution is Here – Wrap Your Kitchen in Style
+          <h1 className="text-4xl md:text-7xl font-black text-white mb-6 leading-tight drop-shadow-lg">
+            A new look for your kitchen
           </h1>
+          <p className="text-white text-xl md:text-2xl font-bold mb-2 drop-shadow-md">
+            Get your quote in 15 minutes.
+          </p>
+          <p className="text-white text-xl md:text-2xl font-bold mb-10 drop-shadow-md">
+            Text pictures of your kitchen at <a href="tel:954-799-6844" className="underline">954-799-6844</a>
+          </p>
           <Button 
             size="lg" 
-            onClick={() => document.getElementById('benefits')?.scrollIntoView({ behavior: 'smooth' })}
-            className="bg-[#009933] text-white rounded-full px-10 py-7 text-xl font-bold hover:bg-[#007a28]"
+            onClick={scrollToForm}
+            className="bg-[#009933] text-white rounded-md px-12 py-8 text-xl font-bold hover:bg-[#007a28] shadow-2xl"
           >
-            Discover the benefits
+            Get a quote
           </Button>
         </div>
 
